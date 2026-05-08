@@ -67,10 +67,16 @@ export async function createProject(project: Partial<Project>): Promise<Project>
 export async function updateProject(id: string, updates: Partial<Project>): Promise<Project> {
   const supabase = await createClient();
   
+  const { data: userData, error: authError } = await supabase.auth.getUser();
+  if (authError || !userData?.user) {
+    throw new Error('Unauthorized');
+  }
+
   const { data, error } = await supabase
     .from('projects')
     .update(updates)
     .eq('id', id)
+    .eq('user_id', userData.user.id)
     .select()
     .single();
 
