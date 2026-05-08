@@ -7,8 +7,17 @@ import Link from "next/link";
 export default async function WarRoomPage() {
   const projects = await getProjects();
 
-  const activeProjects = projects.filter(p => p.status === 'active' || p.status === 'stalled');
-  const otherProjects = projects.filter(p => p.status !== 'active' && p.status !== 'stalled');
+  const activeProjects: typeof projects = [];
+  const otherProjects: typeof projects = [];
+
+  for (let i = 0; i < projects.length; i++) {
+    const p = projects[i];
+    if (p.status === 'active' || p.status === 'stalled') {
+      activeProjects.push(p);
+    } else {
+      otherProjects.push(p);
+    }
+  }
 
   return (
     <div className="p-8 space-y-8">
