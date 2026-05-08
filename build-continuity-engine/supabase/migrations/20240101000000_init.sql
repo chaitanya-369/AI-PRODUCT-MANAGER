@@ -216,9 +216,11 @@ CREATE TABLE prompt_chains (
 CREATE INDEX idx_prompt_chains_project_id ON prompt_chains(project_id);
 CREATE INDEX idx_prompt_chains_phase_id ON prompt_chains(phase_id);
 
--- Fix the FK in phases now that prompt_chains exists
+-- Establish foreign key constraint for phases.current_prompt_chain_id
 ALTER TABLE phases ADD CONSTRAINT fk_phases_current_prompt_chain 
   FOREIGN KEY (current_prompt_chain_id) REFERENCES prompt_chains(id) ON DELETE SET NULL;
+
+CREATE INDEX idx_phases_current_prompt_chain_id ON phases(current_prompt_chain_id);
 
 -- ============================================================
 -- 005: PROMPTS (individual prompts within a chain)
